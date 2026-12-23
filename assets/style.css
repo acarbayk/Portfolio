@@ -176,7 +176,7 @@ h1 span{display:block;color:var(--accent)}
 .also p::before{content:"";position:absolute;left:0;top:.65em;width:6px;height:6px;background:var(--faint)}
 
 /* Skills + education */
-.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.skills{display:grid;grid-template-columns:repeat(2,1fr);gap:1.2rem}
 .skills .px-in{padding:1.4rem}
 .skills h3{font-family:var(--font-px);font-weight:500;letter-spacing:.08em;text-transform:uppercase;font-size:1rem;color:var(--accent);margin-bottom:1rem}
 .skills .chip{font-family:var(--font-body);font-weight:600;font-size:.92rem;color:var(--text)}

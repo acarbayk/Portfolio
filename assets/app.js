@@ -33,6 +33,12 @@
     'civ.b2': 'Framework kullanmadan, saf JavaScript ve HTML5 Canvas ile yazıldı',
     'civ.b3': 'Dört krallıkta 1.100\u2019e kadar insan; her birinin kişiliği, ailesi ve anıları var',
     'civ.case': 'Vaka çalışmasını oku', 'civ.demo': 'Canlı demo', 'civ.src': 'Kaynak kod',
+    'ops.tab1': 'Yeniden oynatma', 'ops.tab2': 'Değerlendirme',
+    'ops.desc': 'Bir ajan Prometheus Alertmanager uyarılarını okur, dört araçla günlükleri, metrikleri, değişiklikleri ve runbook\u2019ları inceler, ilişkili uyarıları gruplar ve grup başına doğrulanmış bir ticket açar. Skoru kural tabanlı bir temel çizgiye karşı ölçtüm.',
+    'ops.b1': 'Bekletilmiş 15 olayda neden doğruluğu %94,1; kural tabanlı temel çizgi %41,2',
+    'ops.b2': 'Python, Pydantic ve OpenAI uyumlu istemci; demo yalnızca kayıtlı çalıştırmaları oynatır, anahtar ve sunucu yok',
+    'ops.b3': 'Olaylar üretilmiş veridir; zayıf nokta önem derecesi (%49,0)',
+    'ops.case': 'Vaka çalışmasını oku',
     'other.title': 'Katkılar ve küçük işler',
     'other.pi': 'Pull request #196 (açık, inceleme bekliyor): SDK’nın beklediği anahtarla fetch aktarılır, böylece Streamable HTTP oturum yakalama çalışır. Issue #172’de bildirildi.',
     'other.bh': 'Zafiyet tespitini ve CI/CD entegrasyonunu otomatikleştiren otonom bug bounty ajanı.',
@@ -79,6 +85,8 @@
     'assets/img/civ-overview.webp': { en: "The simulation map in year 7: kingdoms, pixel citizens and a ruler's profile panel", tr: 'Simülasyon haritası, 7. yıl: krallıklar, pixel vatandaşlar ve bir hükümdarın profil paneli' },
     'assets/img/civ-late-game.webp': { en: 'The simulation in year 99: kingdoms at war, new dynasties and a rebellion in the event feed', tr: 'Simülasyon, 99. yıl: savaşan krallıklar, yeni hanedanlar ve olay akışında bir isyan' },
     'assets/img/civ-chronicle.webp': { en: 'The Book of History: population chart of the kingdoms over a century and a list of turning points', tr: 'Tarih Kitabı: krallıkların yüzyıl boyunca nüfus grafiği ve dönüm noktaları listesi' },
+    'assets/img/ops-demo.webp': { en: 'Demo page for incident test-01: raw alerts, the answer-key group and replay controls', tr: 'test-01 olayının demo sayfası: ham uyarılar, cevap anahtarı grubu ve oynatma düğmeleri' },
+    'assets/img/ops-eval.webp': { en: 'Evaluation page: held-out cause accuracy 94.1% for the agent against 41.2% for the rule baseline', tr: 'Değerlendirme sayfası: bekletilmiş olaylarda neden doğruluğu ajanda %94,1, kural tabanlı temel çizgide %41,2' },
     'assets/img/civ-kingdoms.webp': { en: 'Kingdom ranking panel with population, cities and alliances', tr: 'Nüfus, şehir ve ittifakları gösteren krallık sıralama paneli' }
   };
   var EN = {};
@@ -100,9 +108,8 @@
     $('meta[name="description"]').setAttribute('content', u.desc);
     $('.lang').setAttribute('aria-label', u.langLabel);
     $('#menu-btn').setAttribute('aria-label', u.menu);
-    $('.tabs').setAttribute('aria-label', u.shots);
-    var cur = $('#civ-shot').getAttribute('src');
-    if (ALT[cur]) $('#civ-shot').alt = ALT[cur][lang];
+    $$('.tabs').forEach(function (t) { t.setAttribute('aria-label', u.shots); });
+    $$('.frame img').forEach(function (im) { var a = ALT[im.getAttribute('src')]; if (a) im.alt = a[lang]; });
     $$('.tabs button').forEach(function (b) { b.dataset.alt = ALT[b.dataset.shot][lang]; });
     $('#copy-mail').textContent = u.copy;
     updateThemeLabel();
@@ -158,8 +165,8 @@
   /* ---------- Screenshot tabs ---------- */
   $$('.tabs button').forEach(function (b) {
     b.addEventListener('click', function () {
-      $$('.tabs button').forEach(function (x) { x.setAttribute('aria-selected', String(x === b)); });
-      var img = $('#civ-shot');
+      b.parentNode.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-selected', String(x === b)); });
+      var img = b.closest('.shots').querySelector('.frame img');
       img.src = b.dataset.shot;
       img.alt = b.dataset.alt;
     });

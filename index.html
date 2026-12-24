@@ -166,6 +166,43 @@
         </div>
       </article>
 
+      <article class="px reveal" aria-labelledby="ops-title">
+        <div class="px-in feature">
+          <div class="shots">
+            <div class="frame">
+              <div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+              <img src="assets/img/ops-demo.webp" width="1280" height="720" alt="Demo page for incident test-01: raw alerts, the answer-key group and replay controls" loading="lazy">
+            </div>
+            <div class="tabs" role="tablist" aria-label="Screenshots">
+              <button type="button" role="tab" aria-selected="true" data-shot="assets/img/ops-demo.webp" data-alt="Demo page for incident test-01: raw alerts, the answer-key group and replay controls" data-i18n="ops.tab1">Replay</button>
+              <button type="button" role="tab" aria-selected="false" data-shot="assets/img/ops-eval.webp" data-alt="Evaluation page: held-out cause accuracy 94.1% for the agent against 41.2% for the rule baseline" data-i18n="ops.tab2">Evaluation</button>
+            </div>
+          </div>
+          <div class="copy">
+            <div class="head">
+              <span class="badge" data-i18n="civ.badge">Featured project</span>
+              <h3 id="ops-title" style="font-size:1.7rem">Ops Triage Agent</h3>
+            </div>
+            <div class="side" style="gap:1rem">
+              <p data-i18n="ops.desc">An agent reads Prometheus Alertmanager alerts, investigates with four tools over logs, metrics, changes and runbooks, groups related alerts and files one validated ticket per group. I scored it against a rule-based baseline.</p>
+              <div class="chips"><span class="chip">Python</span><span class="chip">AI agents</span><span class="chip">Evaluation</span></div>
+            </div>
+            <div class="side">
+              <ul>
+                <li data-i18n="ops.b1">Cause accuracy on 15 held-out incidents: 94.1%, against 41.2% for the rule baseline</li>
+                <li data-i18n="ops.b2">Python, Pydantic and an OpenAI-compatible client; the demo replays saved runs, with no key and no server</li>
+                <li data-i18n="ops.b3">The incidents are generated data; the weak spot is severity (49.0%)</li>
+              </ul>
+              <div class="links">
+                <a class="btn" href="ops-triage.html"><span data-i18n="ops.case">Read the case study</span> →</a>
+                <a class="btn ghost" href="https://acarbayk.github.io/ops-triage-agent/" target="_blank" rel="noopener"><span data-i18n="civ.demo">Live demo</span> ↗</a>
+                <a class="btn ghost" href="https://github.com/acarbayk/ops-triage-agent" target="_blank" rel="noopener"><span data-i18n="civ.src">Source</span> ↗</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
       <h3 class="sub reveal" data-i18n="other.title">Contributions &amp; smaller work</h3>
       <div class="grid">
         <article class="px card reveal"><div class="px-in">
